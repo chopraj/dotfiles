@@ -1,0 +1,122 @@
+#!/bin/zsh
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+TRANSPARENT=0x00000000
+PANEL=0xe62a2d3a
+PANEL_STRONG=0xf0363947
+TEXT=0xffcdd6f4
+MUTED=0xffa6adc8
+ACCENT=0xff89b4fa
+ACCENT_TEXT=0xff11111b
+SHADOW=0x66000000
+
+sketchybar --bar position=top \
+                   height=28 \
+                   y_offset=2 \
+                   color="$TRANSPARENT" \
+                   padding_left=8 \
+                   padding_right=8 \
+                   topmost=window \
+                   sticky=on \
+                   hidden=off \
+                   shadow=off \
+                   font_smoothing=on \
+                   show_in_fullscreen=on
+
+default=(
+  updates=when_shown
+  padding_left=3
+  padding_right=3
+  icon.font="Hack Nerd Font:Bold:13.0"
+  label.font="Hack Nerd Font:Bold:12.0"
+  icon.color="$MUTED"
+  label.color="$TEXT"
+  icon.padding_left=5
+  icon.padding_right=3
+  label.padding_left=3
+  label.padding_right=5
+  background.height=24
+  background.corner_radius=8
+)
+sketchybar --default "${default[@]}"
+
+for sid in {1..10}; do
+  space=(
+    space="$sid"
+    icon="$sid"
+    icon.color="$MUTED"
+    icon.highlight_color="$ACCENT_TEXT"
+    icon.padding_left=7
+    icon.padding_right=7
+    label.drawing=off
+    background.color="$ACCENT"
+    background.height=20
+    background.corner_radius=6
+    background.drawing=off
+    script="$PLUGIN_DIR/space.sh"
+  )
+  sketchybar --add space space."$sid" left \
+             --set space."$sid" "${space[@]}"
+done
+
+sketchybar --add bracket spaces '/space\..*/' \
+           --set spaces background.color="$PANEL" \
+                        background.height=24 \
+                        background.corner_radius=8 \
+                        background.shadow.drawing=on \
+                        background.shadow.color="$SHADOW" \
+                        background.shadow.angle=90 \
+                        background.shadow.distance=2
+
+sketchybar --add item front_app left \
+           --set front_app icon= \
+                           label.max_chars=24 \
+                           scroll_texts=off \
+                           script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched
+
+sketchybar --add bracket active_app front_app \
+           --set active_app background.color="$PANEL" \
+                            background.height=24 \
+                            background.corner_radius=8 \
+                            background.shadow.drawing=on \
+                            background.shadow.color="$SHADOW" \
+                            background.shadow.angle=90 \
+                            background.shadow.distance=2
+
+sketchybar --add item clock right \
+           --set clock icon= \
+                       update_freq=10 \
+                       script="$PLUGIN_DIR/clock.sh" \
+                       click_script="open -a Calendar"
+
+sketchybar --add bracket time clock \
+           --set time background.color="$PANEL_STRONG" \
+                      background.height=24 \
+                      background.corner_radius=8 \
+                      background.shadow.drawing=on \
+                      background.shadow.color="$SHADOW" \
+                      background.shadow.angle=90 \
+                      background.shadow.distance=2
+
+sketchybar --add item battery right \
+           --set battery update_freq=120 \
+                         script="$PLUGIN_DIR/battery.sh" \
+                         click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" \
+           --subscribe battery system_woke power_source_change \
+           --add item volume right \
+           --set volume script="$PLUGIN_DIR/volume.sh" \
+                        click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
+           --subscribe volume volume_change
+
+sketchybar --add bracket controls volume battery \
+           --set controls background.color="$PANEL" \
+                          background.height=24 \
+                          background.corner_radius=8 \
+                          background.shadow.drawing=on \
+                          background.shadow.color="$SHADOW" \
+                          background.shadow.angle=90 \
+                          background.shadow.distance=2
+
+sketchybar --update

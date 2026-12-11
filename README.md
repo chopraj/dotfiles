@@ -1,8 +1,27 @@
 # dotfiles
 
-Managed config directories:
+This repo is `~/.config`. `.gitignore` ignores everything at the root except the folders below.
 
-- `atuin`
-- `tmux`
-- `nvim`
-- `ghostty`
+## New Mac
+
+```sh
+git clone https://github.com/chopraj/dotfiles.git ~/.config
+~/.config/install.sh
+```
+
+`install.sh` links `~/.zshrc`, `~/.zprofile` and `~/.codex/config.toml` to their copies here. It moves a file that is already there to `<file>.backup-<time>`, and you can run it again at any time.
+
+Then:
+
+- **zsh**: install oh-my-zsh, and with Homebrew the tools the zshrc uses (`zoxide`, `atuin`, `bun`, `gt`, `lumen`). The zshrc skips a tool that is not installed.
+- **Rex**: import the themes once. See the top of `rex/init.lua`.
+- **Helium**: quit Helium, then run `helium/helium-prefs apply Raj`.
+
+## Folders
+
+- `atuin`, `borders`, `ghostty`, `lumen`, `neru`, `nvim`, `paneru`, `sketchybar`, `tmux`
+- `zsh`: `zshrc` and `zprofile`, linked from `~/.zshrc` and `~/.zprofile`.
+- `zed`: settings, keymap and themes.
+- `codex`: `config.toml` only, linked from `~/.codex/config.toml`. Codex writes machine state into this file too, such as plugin paths and trusted hooks.
+- `rex`: `init.lua` holds the `ctrl+b` keybinds, the `ctrl+b t` dark theme toggle and the shortcuts from Rex Settings. `themes/` holds Kanagawa Wave, Kanagawa Lotus and GitHub Dark High Contrast.
+- `helium`: keybinds, toolbar, theme and font settings. Helium has no config file, so `helium/helium-prefs export` copies them out of a profile's `Preferences` JSON and `helium/helium-prefs apply [profile]` merges them into another profile (quit Helium first). `helium/profiles/<profile name>.json` holds per-profile changes, such as light mode for `chopraj`.

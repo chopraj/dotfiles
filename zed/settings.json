@@ -7,8 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "minimum_contrast_for_highlights": 45.0,
   "markdown_preview": {
-    "font_family": "Berkeley Mono"
+    "font_family": "Andale Mono"
   },
   "cursor_animation": {
     "enabled": false
@@ -19,7 +21,7 @@
     "button": false,
   },
   "cursor_shape": "bar",
-  "ui_font_weight": 450.0,
+  "ui_font_weight": 500.0,
   "disable_ai": true,
   "format_on_save": "on",
   "languages": {
@@ -164,6 +166,9 @@
     "breadcrumbs": true,
   },
   "gutter": {
+    "git_gutter_width": {
+      "custom": 10.0
+    },
     "bookmarks": false,
     "breakpoints": false,
     "runnables": false,
@@ -186,7 +191,7 @@
     "inactive_opacity": 1.0,
     "border_size": 1.0,
   },
-  "use_system_window_tabs": false,
+  "use_system_window_tabs": true,
   "focus_follows_mouse": {
     "enabled": false,
   },
@@ -221,7 +226,7 @@
     "button": false,
   },
   "diagnostics": {
-    "button": true,
+    "button": false,
   },
   "terminal": {
     "font_family": "Berkeley Mono",
@@ -233,10 +238,11 @@
     "line_endings_button": false,
     "active_language_button": false,
     "show_active_file": false,
-    "cursor_position_button": true,
+    "cursor_position_button": false,
     "active_encoding_button": "disabled",
   },
   "git": {
+    "hunk_style": "staged_hollow",
     "blame": {
       "show_avatar": true,
     },
@@ -248,7 +254,7 @@
     },
   },
   "buffer_line_height": {
-    "custom": 1.600000023841858
+    "custom": 1.5
   },
   "project_panel": {
     "folder_indicator": "icon",
@@ -260,7 +266,7 @@
     "drag_and_drop": true,
     "diagnostic_badges": true,
     "indent_size": 15.0,
-    "button": true,
+    "button": false,
     "hide_root": false,
     "git_status_indicator": true,
     "bold_folder_labels": false,
@@ -305,7 +311,9 @@
     "trust_all_worktrees": true,
   },
   "agent": {
-    "sidebar_side": "right",
+    "threads_sidebar": {
+      "position": "right"
+    },
     "message_editor_min_lines": 4,
     "expand_terminal_card": false,
     "use_modifier_to_send": true,
@@ -329,7 +337,7 @@
   },
   "base_keymap": "Cursor",
   "ui_font_family": "Berkeley Mono",
-  "ui_font_size": 17.0,
+  "ui_font_size": 18.0,
   "buffer_font_size": 16.0,
   "theme": {
     "mode": "dark",

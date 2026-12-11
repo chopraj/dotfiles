@@ -33,6 +33,7 @@ keybind = cmd+z=unbind
 # --- make ⌘⇧W close only the focused pane/split ---
 keybind = cmd+shift+w=close_surface
 
+#macos-titlebar-style = transparent
 macos-titlebar-style = hidden
 #window-decoration = auto
 window-padding-x = 2
