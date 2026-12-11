@@ -112,5 +112,10 @@
     "bindings": {
       "cmd-shift-u": "project_panel::CollapseAllEntries"
     }
+  },
+  {
+    "bindings": {
+      "cmd-shift-d": "git::DiffBranch"
+    }
   }
 ]

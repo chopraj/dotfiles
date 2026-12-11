@@ -4,6 +4,7 @@
 # Keep repo metadata files.
 !/.gitignore
 !/README.md
+!/install.sh
 
 # Track only the selected config directories.
 !/atuin/
@@ -15,6 +16,11 @@
 !/zed/
 !/borders/
 !/codex/
+!/rex/
+!/helium/
+!/zsh/
+!/sketchybar/
+!/paneru/
 !/atuin/**
 !/tmux/**
 !/nvim/**
@@ -23,6 +29,11 @@
 !/neru/**
 !/zed/**
 !/borders/**
+!/rex/**
+!/helium/**
+!/zsh/**
+!/sketchybar/**
+!/paneru/**
 
 # Track only Codex's declarative config; keep local state and backups ignored.
 /codex/*

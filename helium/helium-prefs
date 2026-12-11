@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Copy Helium keybinds, toolbar, theme and font settings between a profile and prefs.json.
+#   helium-prefs export [profile]   profile -> prefs.json
+#   helium-prefs apply  [profile]   prefs.json, then profiles/<lowercase profile name>.json if present -> profile (quit Helium first)
+# [profile] is the profile's display name ("Raj") or folder name ("Profile 3"). Default: "Default".
+set -euo pipefail
+
+DATA="${HELIUM_DATA:-$HOME/Library/Application Support/net.imput.helium}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+SNIPPET="$HERE/prefs.json"
+
+arg="${2:-Default}"
+if [[ -d "$DATA/$arg" ]]; then
+  dir="$arg"
+else
+  dir=$(jq -r --arg n "$arg" '.profile.info_cache | to_entries[] | select(.value.name | ascii_downcase == ($n | ascii_downcase)) | .key' "$DATA/Local State" | head -1)
+fi
+prefs="$DATA/$dir/Preferences"
+[[ -n "$dir" && -f "$prefs" ]] || { echo "No Helium profile named '$arg'." >&2; exit 1; }
+name=$(jq -r --arg d "$dir" '.profile.info_cache[$d].name // empty | ascii_downcase' "$DATA/Local State")
+override="$HERE/profiles/$name.json"
+
+case "${1:-}" in
+  export)
+    jq --sort-keys 'pick(
+        .helium.browser,
+        .extensions.commands, .extensions.pinned_extensions,
+        .toolbar.pinned_actions,
+        .browser.theme, .browser.show_forward_button, .browser.show_fullscreen_toolbar, .browser.pin_split_tab_button,
+        .bookmark_bar.show_on_all_tabs, .bookmark_bar.show_tab_groups, .bookmark_bar.visibility_state,
+        .webkit.webprefs
+      ) | del(.. | nulls)' "$prefs" > "$SNIPPET"
+    echo "Wrote $SNIPPET"
+    ;;
+  apply)
+    # Helium rewrites Preferences from memory when it quits, so an edit made while it runs is lost.
+    if pgrep -xq Helium; then echo "Quit Helium first." >&2; exit 1; fi
+    layers=("$SNIPPET")
+    [[ -f "$override" ]] && layers+=("$override")
+    cp "$prefs" "$prefs.before-helium-prefs"
+    jq -s 'reduce .[] as $layer ({}; . * $layer)' "$prefs" "${layers[@]}" > "$prefs.tmp" && mv "$prefs.tmp" "$prefs"
+    echo "Applied ${layers[*]##*/} to $name ($prefs). Backup: $prefs.before-helium-prefs"
+    ;;
+  *)
+    sed -n '2,5p' "$0"; exit 1
+    ;;
+esac

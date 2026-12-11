@@ -1,4 +1,4 @@
-model = "gpt-6-astra"
+model = "gpt-6.2-sol"
 model_verbosity = "low"
 model_reasoning_effort = "high"
 plan_mode_reasoning_effort = "high"
@@ -116,6 +116,7 @@ source = "/Users/rajchopra/.cache/codex-runtimes/codex-primary-runtime/plugins/o
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -130,10 +131,11 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.928.20755"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/rajchopra/.codex/plugins/cache/openai-bundled/browser/26.928.20755/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/rajchopra/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/rajchopra/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.computer-use]
 command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
@@ -143,6 +145,11 @@ enabled = false
 
 [mcp_servers.motherduck]
 url = "https://api.motherduck.com/mcp"
+
+# Key lives in ~/.codex/.env (not in this public repo).
+[mcp_servers.call4me]
+url = "https://call4.me/mcp"
+bearer_token_env_var = "CALL4ME_API_KEY"
 
 [[skills.config]]
 path = "/Users/rajchopra/developer/thorin/.agents/skills/comment-review/SKILL.md"
@@ -209,17 +216,22 @@ path = "/Users/rajchopra/.codex/skills/.system/openai-docs/SKILL.md"
 enabled = false
 
 [desktop]
-conversationDetailMode = "STEPS_PROSE"
+conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = false
 keepRemoteControlAwakeWhilePluggedIn = true
-followUpQueueMode = "queue"
 dock-icon-preference = "app-default"
 appearanceLightCodeThemeId = "github"
 appearanceTheme = "dark"
-appearanceDarkCodeThemeId = "github"
-usePointerCursors = false
+appearanceDarkCodeThemeId = "ayu"
+usePointerCursors = true
 git-branch-prefix = "raj/"
 git-pull-request-merge-method = "squash"
+appearanceDiffMarkerStyle = "color"
+confirm-before-close = "never"
+migratedFollowUpQueueToSteer = true
+notifications-turn-mode = "off"
+notifications-permissions-enabled = false
+notifications-questions-enabled = false
 
 [desktop.open-in-target-preferences]
 global = "zed"
@@ -241,20 +253,41 @@ diffRemoved = "#cf222e"
 skill = "#8250df"
 
 [desktop.appearanceDarkChromeTheme]
-accent = "#1f6feb"
-contrast = 22
-ink = "#e6edf3"
+accent = "#e6b450"
+accentSource = "custom"
+contrast = 44
+ink = "#bfbdb6"
 opaqueWindows = true
-surface = "#0d1117"
+surface = "#10141c"
 
 [desktop.appearanceDarkChromeTheme.fonts]
 code = '"Berkeley Mono"'
 ui = '"Berkeley Mono"'
 
 [desktop.appearanceDarkChromeTheme.semanticColors]
-diffAdded = "#3fb950"
-diffRemoved = "#f85149"
-skill = "#bc8cff"
+diffAdded = "#70bf56"
+diffRemoved = "#f26d78"
+skill = "#d0a1ff"
 
 [shell_environment_policy.set]
 NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "9230e2bd8b24b7ac7a0ba6774c64bf0d78ecdabbdd91d0ed627b02a587bae2df"
+
+[hooks.state]
+
+[hooks.state."/Users/rajchopra/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:2a436be5835ee96d1f6cfdf34737c47312ff4db7a5af22c149e88c6bbf9487c4"
+
+[hooks.state."/Users/rajchopra/.codex/hooks.json:stop:0:1"]
+trusted_hash = "sha256:9da64c5c8be625fb9e09bb8fca86c310ea8dabfcfa7d4c6c3786f8b64a34ea42"
+
+[hooks.state."/Users/rajchopra/developer/thorin/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:0ba83e1fc1aa4a38dca6c450c48304a296d38643f4f02affa8b21eb7f4f68f29"
+
+[hooks.state."/Users/rajchopra/developer/thorin/.codex/hooks.json:post_tool_use:1:0"]
+trusted_hash = "sha256:915b27b8314f27016bebfc0174cea7f4cf3f3d7dbbca51c8866f302a534415a1"
+
+[hooks.state."/Users/rajchopra/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:3da181f6a6d78fa2e4446bb51881bea0b4d69562eb909961fa616df84970d643"
+
+[projects."/Users/rajchopra/developer/thorin"]
+trust_level = "trusted"

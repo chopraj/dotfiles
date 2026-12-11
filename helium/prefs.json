@@ -1,0 +1,162 @@
+{
+  "bookmark_bar": {
+    "show_on_all_tabs": false,
+    "show_tab_groups": true,
+    "visibility_state": 2
+  },
+  "browser": {
+    "pin_split_tab_button": false,
+    "show_forward_button": false,
+    "show_fullscreen_toolbar": true,
+    "theme": {
+      "color_scheme2": 2,
+      "follows_system_colors": false,
+      "is_grayscale2": true
+    }
+  },
+  "extensions": {
+    "commands": {
+      "mac:Alt+R": {
+        "command_name": "wxt:reload-extension",
+        "extension": "mlnghfejlcapndodebpgihkhcffmeoig",
+        "global": false
+      },
+      "mac:Alt+Shift+T": {
+        "command_name": "toggle-hidden",
+        "extension": "nfbkhldmnfgeeldfafojajnfanikbhia",
+        "global": false
+      },
+      "mac:Command+E": {
+        "command_name": "toggle-side-panel",
+        "extension": "fcoeoabgfenejglbffodgkkbkcdhcgfn",
+        "global": false
+      },
+      "mac:Command+Shift+9": {
+        "command_name": "generate_password",
+        "extension": "nngceckbapebfimnlniiiahkandclblb",
+        "global": false
+      },
+      "mac:Command+Shift+Period": {
+        "command_name": "_execute_action",
+        "extension": "hehggadaopoacecdllhhajmbjkdcmajg",
+        "global": false
+      },
+      "mac:Command+Shift+Y": {
+        "command_name": "_execute_action",
+        "extension": "nngceckbapebfimnlniiiahkandclblb",
+        "global": false
+      }
+    },
+    "pinned_extensions": [
+      "nngceckbapebfimnlniiiahkandclblb"
+    ]
+  },
+  "helium": {
+    "browser": {
+      "centered_location_bar": false,
+      "custom_accelerators": {
+        "34027": {
+          "added": [
+            "Shift+Meta+KeyD"
+          ]
+        },
+        "34082": {
+          "added": [
+            "Shift+Meta+Equal"
+          ]
+        },
+        "34083": {
+          "added": [
+            "Shift+Meta+Minus"
+          ]
+        },
+        "34084": {
+          "added": [
+            "Shift+Meta+Digit0"
+          ]
+        },
+        "34090": {
+          "added": [
+            "Shift+Meta+KeyB"
+          ]
+        },
+        "35001": {
+          "removed": [
+            "Shift+Meta+KeyD"
+          ]
+        },
+        "35003": {
+          "removed": [
+            "Meta+KeyP"
+          ]
+        },
+        "35007": {
+          "removed": [
+            "Alt+Meta+KeyP"
+          ]
+        },
+        "35013": {
+          "added": [
+            "Meta+KeyP"
+          ]
+        },
+        "38001": {
+          "added": [
+            "Meta+Equal"
+          ],
+          "removed": [
+            "Shift+Meta+Equal"
+          ]
+        },
+        "40009": {
+          "removed": [
+            "Shift+Meta+KeyB"
+          ]
+        },
+        "52500": {
+          "added": [
+            "Shift+Meta+KeyK"
+          ],
+          "removed": [
+            "Shift+Meta+KeyA"
+          ]
+        }
+      },
+      "layout": 0,
+      "minimal_location_bar": false,
+      "rounded_frame": true,
+      "show_back_button": false,
+      "show_dynamic_new_tab_button": true,
+      "show_extensions_button": true,
+      "show_media_button": false,
+      "show_menu_button": true,
+      "show_reload_button": false,
+      "show_vertical_tabs_collapse_button": false,
+      "show_zoom_indicator": true,
+      "vertical_right_aligned": false,
+      "zen_mode": true,
+      "zen_mode_sidebar_pinned": true,
+      "zen_mode_top_chrome_pinned": true
+    }
+  },
+  "toolbar": {
+    "pinned_actions": [
+      "kActionShowChromeLabs",
+      "kActionDevTools"
+    ]
+  },
+  "webkit": {
+    "webprefs": {
+      "default_fixed_font_size": 13,
+      "default_font_size": 16,
+      "fonts": {
+        "math": {
+          "Zyyy": "Berkeley Mono"
+        },
+        "standard": {
+          "Zyyy": "Berkeley Mono"
+        }
+      }
+    }
+  }
+}
