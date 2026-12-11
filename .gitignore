@@ -21,6 +21,7 @@
 !/zsh/
 !/sketchybar/
 !/paneru/
+!/rectangle/
 !/atuin/**
 !/tmux/**
 !/nvim/**
@@ -34,6 +35,7 @@
 !/zsh/**
 !/sketchybar/**
 !/paneru/**
+!/rectangle/**
 
 # Track only Codex's declarative config; keep local state and backups ignored.
 /codex/*
