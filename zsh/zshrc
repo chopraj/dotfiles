@@ -5,6 +5,9 @@ fi
 
 export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
 
+# psql and friends from Homebrew's keg-only libpq
+[[ -d /opt/homebrew/opt/libpq/bin ]] && export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+
 if command -v corepack >/dev/null 2>&1; then
   corepack enable --install-directory "$HOME/.npm-global/bin"
 fi
