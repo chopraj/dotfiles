@@ -109,9 +109,11 @@ local function review_root(id)
   end
   cwd = cwd or (proc.child or {}).cwd
   if not cwd then error("Rex couldn't determine this pane's directory", 0) end
-  local git = rex.exec({ "git", "-C", cwd, "rev-parse", "--show-toplevel" }, { timeout = 3 })
+  -- The macOS Rex server starts without Homebrew on PATH.
+  local path = "PATH=/opt/homebrew/bin:" .. os.getenv("PATH")
+  local git = rex.exec({ "/usr/bin/env", path, "git", "-C", cwd, "rev-parse", "--show-toplevel" }, { timeout = 3 })
   if git and git.ok then return git.stdout:gsub("\n$", "") end
-  local jj = rex.exec({ "jj", "--repository", cwd, "root" }, { timeout = 3 })
+  local jj = rex.exec({ "/usr/bin/env", path, "jj", "--repository", cwd, "root" }, { timeout = 3 })
   if jj and jj.ok then return jj.stdout:gsub("\n$", "") end
   error("Open a Git or Jujutsu repository to review it", 0)
 end
