@@ -13,14 +13,15 @@ git clone https://github.com/chopraj/dotfiles.git ~/.config
 
 Then:
 
-- **zsh**: install oh-my-zsh, and with Homebrew the tools the zshrc uses (`zoxide`, `atuin`, `bun`, `gt`, `lumen`). The zshrc skips a tool that is not installed.
+- Install oh-my-zsh. Use Homebrew for the shell tools `zoxide`, `atuin`, `bun` and `gt`.
+- The `d` alias runs `erence diff`. With Rust and Cargo installed, run `cargo install --locked --git https://github.com/chopraj/erence.git --root ~/.local`.
 - **Rex**: import the themes once. See the top of `rex/init.lua`.
 - **Helium**: quit Helium, then run `helium/helium-prefs apply Raj`.
 - **Rectangle**: quit Rectangle, run `defaults import com.knollsoft.Rectangle ~/.config/rectangle/com.knollsoft.Rectangle.plist`, then open Rectangle again.
 
 ## Folders
 
-- `atuin`, `borders`, `ghostty`, `lumen`, `neru`, `nvim`, `paneru`, `sketchybar`, `tmux`
+- `atuin`, `borders`, `ghostty`, `neru`, `nvim`, `paneru`, `sketchybar`, `tmux`
 - `zsh`: `zshrc` and `zprofile`, linked from `~/.zshrc` and `~/.zprofile`.
 - `zed`: settings, keymap and themes.
 - `codex`: `config.toml` only, linked from `~/.codex/config.toml`. Codex writes machine state into this file too, such as plugin paths and trusted hooks.
